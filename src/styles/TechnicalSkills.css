@@ -1,0 +1,28 @@
+.radar-chart-container {
+  min-height: 460px;
+}
+
+.recharts-wrapper {
+  font-family: var(--font-body);
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.recharts-default-tooltip {
+  color: var(--white) !important;
+  background: rgba(3, 14, 42, 0.96) !important;
+  border: 1px solid rgba(237, 187, 0, 0.48) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 14px 32px rgba(0, 8, 28, 0.42);
+}
+
+.recharts-tooltip-label {
+  color: var(--barca-gold-soft) !important;
+  font-weight: 900;
+}
+
+.recharts-tooltip-item {
+  color: var(--white) !important;
+}

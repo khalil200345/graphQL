@@ -1,0 +1,38 @@
+export const RadarSkills = (data) =>
+  data.map(({ subject, ...rest }) => ({
+    ...rest,
+    subject: subject.replace(/^skill_/, ""),
+  }));
+
+export const getAuditRatioInfo = (ratio) => {
+  if (ratio >= 1.5) {
+    return { color: "#18a957", message: "Top of the table." };
+  }
+
+  if (ratio >= 1) {
+    return { color: "#edbb00", message: "Keep the press on." };
+  }
+
+  return { color: "#ff8fb9", message: "Time for a comeback." };
+};
+
+export const formatAuditRatio = (ratio = 0) =>
+  new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(Math.round((Number(ratio) + Number.EPSILON) * 10) / 10);
+
+export const formatXP = (amount = 0) => {
+  const value = Number(amount) || 0;
+  const absoluteValue = Math.abs(value);
+  const unit = absoluteValue >= 1_000_000 ? "MB" : "kB";
+  const divisor = unit === "MB" ? 1_000_000 : 1_000;
+  const scaledValue = value / divisor;
+  const scaledAbsoluteValue = Math.abs(scaledValue);
+  const maximumFractionDigits =
+    scaledAbsoluteValue >= 100 ? 0 : scaledAbsoluteValue >= 10 ? 1 : 2;
+
+  return `${new Intl.NumberFormat("en-US", {
+    maximumFractionDigits,
+  }).format(scaledValue)} ${unit}`;
+};

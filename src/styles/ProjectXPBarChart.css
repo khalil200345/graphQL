@@ -1,0 +1,19 @@
+.recharts-cartesian-axis-tick-value {
+  fill: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+.recharts-cartesian-grid line {
+  stroke: rgba(213, 228, 255, 0.14);
+}
+
+.recharts-bar-rectangle path {
+  filter: drop-shadow(0 0 8px rgba(165, 0, 68, 0.34));
+}
+
+@media (max-width: 760px) {
+  .radar-chart-container {
+    min-height: 420px;
+  }
+}

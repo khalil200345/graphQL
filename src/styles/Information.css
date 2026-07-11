@@ -1,0 +1,61 @@
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.info-card {
+  min-width: 0;
+  min-height: 92px;
+  padding: 14px;
+  color: var(--white);
+  background:
+    linear-gradient(135deg, rgba(0, 77, 152, 0.2), transparent 48%),
+    rgba(1, 8, 30, 0.58);
+  border: 1px solid rgba(213, 228, 255, 0.16);
+  border-left: 4px solid var(--barca-garnet);
+  border-radius: var(--radius);
+}
+
+.info-card:nth-child(2n) {
+  border-left-color: var(--barca-blue);
+}
+
+.info-label {
+  margin: 0 0 10px;
+  color: var(--barca-gold-soft);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.info-value {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.info-email-value {
+  max-width: 100%;
+  font-size: clamp(0.9rem, 0.95vw, 1.08rem);
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+
+@media (max-width: 1320px) {
+  .info-email-value {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 520px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}

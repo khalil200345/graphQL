@@ -1,0 +1,95 @@
+.audit-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 456px;
+  padding-right: 8px;
+  overflow-y: auto;
+}
+
+.audit-status-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.audit-status-list::-webkit-scrollbar-track {
+  background: rgba(1, 8, 30, 0.62);
+  border-radius: 999px;
+}
+
+.audit-status-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--barca-gold), var(--barca-garnet), var(--barca-blue));
+  border-radius: 999px;
+}
+
+.audit-status-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  color: var(--white);
+  background:
+    linear-gradient(90deg, rgba(165, 0, 68, 0.16), transparent),
+    rgba(1, 8, 30, 0.58);
+  border: 1px solid rgba(213, 228, 255, 0.16);
+  border-radius: var(--radius);
+  transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+}
+
+.audit-status-item:hover {
+  background:
+    linear-gradient(90deg, rgba(0, 77, 152, 0.2), rgba(165, 0, 68, 0.14)),
+    rgba(1, 8, 30, 0.74);
+  border-color: rgba(237, 187, 0, 0.58);
+  transform: translateY(-1px);
+}
+
+.audit-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.audit-title {
+  min-width: 0;
+  color: var(--white);
+  font-size: 0.98rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.audit-title strong,
+.audit-date strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--barca-gold-soft);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.audit-date {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.audit-mark {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  color: #041028;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.audit-mark.pass {
+  background: linear-gradient(180deg, #72de96, var(--pitch));
+}
+
+.audit-mark.fail {
+  color: #fff;
+  background: linear-gradient(180deg, #df3d78, var(--barca-garnet));
+}

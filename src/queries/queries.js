@@ -60,8 +60,17 @@ export const FETCH_USER_AUDITS = gql`
           }
         }
       }
- 
-      
+      failedAudits: audits_aggregate(
+        where: { grade: { _lt: 1 } }
+        order_by: { createdAt: desc }
+      ) {
+        nodes {
+          group {
+            captainLogin
+            createdAt
+          }
+        }
+      }
     }
   }
 `;

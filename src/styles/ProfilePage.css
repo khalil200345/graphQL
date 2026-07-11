@@ -1,0 +1,154 @@
+.profile-container {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  width: min(100%, 1680px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 42px);
+}
+
+.profile-information,
+.audit-status-container,
+.audit-overview-container,
+.radar-chart-container {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(18px, 2vw, 28px);
+  color: var(--white);
+  background:
+    linear-gradient(135deg, rgba(165, 0, 68, 0.16), transparent 32%),
+    linear-gradient(180deg, rgba(5, 22, 60, 0.92), rgba(1, 10, 32, 0.9));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.profile-information::before,
+.audit-status-container::before,
+.audit-overview-container::before,
+.radar-chart-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--barca-blue) 0 33%, var(--barca-garnet) 33% 66%, var(--barca-gold) 66% 100%) top left / 100% 4px no-repeat,
+    radial-gradient(circle at 96% 4%, rgba(237, 187, 0, 0.16), transparent 24%);
+  opacity: 0.9;
+}
+
+.profile-information:hover,
+.audit-status-container:hover,
+.audit-overview-container:hover,
+.radar-chart-container:hover {
+  border-color: rgba(237, 187, 0, 0.62);
+  box-shadow: 0 28px 78px rgba(0, 8, 28, 0.6);
+}
+
+.profile-header {
+  grid-column: 1 / -1;
+}
+
+.profile-information {
+  grid-column: span 4;
+}
+
+.audit-status-container {
+  grid-column: span 4;
+}
+
+.profile-container > .radar-chart-container {
+  grid-column: span 4;
+}
+
+.audit-overview-container {
+  grid-column: span 5;
+}
+
+.profile-container > .radar-chart-container:last-child {
+  grid-column: span 7;
+}
+
+.audit-overview-title,
+.audit-status-title,
+.radar-chart-title,
+.information-title {
+  position: relative;
+  margin: 0 0 18px;
+  color: var(--barca-gold-soft);
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.9vw, 1.65rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.audit-overview-title::after,
+.audit-status-title::after,
+.radar-chart-title::after,
+.information-title::after {
+  content: "";
+  display: block;
+  width: 88px;
+  height: 3px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, var(--barca-garnet), var(--barca-blue), var(--barca-gold));
+  border-radius: 999px;
+}
+
+.status-screen {
+  display: grid;
+  min-height: 100vh;
+  padding: 24px;
+  place-items: center;
+}
+
+.loading,
+.page-error {
+  width: min(100%, 520px);
+  margin: 0;
+  padding: 22px 26px;
+  color: var(--white);
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.loading {
+  color: var(--barca-gold-soft);
+}
+
+.page-error {
+  color: #ff8fb9;
+}
+
+@media (max-width: 1120px) {
+  .profile-information,
+  .audit-status-container,
+  .profile-container > .radar-chart-container,
+  .audit-overview-container,
+  .profile-container > .radar-chart-container:last-child {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 760px) {
+  .profile-container {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .profile-information,
+  .audit-status-container,
+  .profile-container > .radar-chart-container,
+  .audit-overview-container,
+  .profile-container > .radar-chart-container:last-child {
+    grid-column: 1 / -1;
+  }
+}
