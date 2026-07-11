@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/LoginPage.css";
 
 const MAX_CREDENTIAL_LENGTH = 200;
 
 function LoginPage() {
+  const navigate = useNavigate();
   const [usernameOrEmail, setUsernameOrEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -31,7 +33,7 @@ function LoginPage() {
       }
 
       localStorage.setItem("token", token);
-      window.location.href = "/profile";
+      navigate("/profile", { replace: true });
     } catch (err) {
       let message = "Something went wrong. Please try again in a moment.";
       if (err.response?.status === 401) {
