@@ -1,4 +1,5 @@
 import "../styles/ProfilePage.css";
+import { useNavigate } from "react-router-dom";
 import { useProfileQueries } from "../hooks/useProfileQueries";
 import { RadarSkills, getAuditRatioInfo } from "../utils/functions";
 import Header from "../components/Header";
@@ -9,9 +10,11 @@ import TechnicalSkills from "../components/TechnicalSkills";
 import ProjectXPBarChart from "../components/ProjectXPBarChart";
 
 function ProfilePage() {
+  const navigate = useNavigate();
+
   const handleLogout = () => {
     localStorage.removeItem("token");
-    window.location.href = "/";
+    navigate("/", { replace: true });
   };
 
   const {

@@ -36,9 +36,8 @@ function LoginPage() {
       navigate("/profile", { replace: true });
     } catch (err) {
       let message = "Something went wrong. Please try again in a moment.";
-      if (err.response?.status === 401) {
-        message =
-          "Your username or password is incorrect. Please check your credentials and try again.";
+      if ([401, 403].includes(err.response?.status)) {
+        message = "You entered invalid credential.";
       } else if (err.response?.status === 500) {
         message =
           "We're experiencing technical difficulties. Please try again later.";
