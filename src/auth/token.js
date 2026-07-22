@@ -1,5 +1,27 @@
+const AUTH_CHANGE_EVENT = "auth-token-change";
+
+function notifyAuthChange() {
+  window.dispatchEvent(new Event(AUTH_CHANGE_EVENT));
+}
+
+export function onAuthChange(callback) {
+  window.addEventListener(AUTH_CHANGE_EVENT, callback);
+  window.addEventListener("storage", callback);
+
+  return () => {
+    window.removeEventListener(AUTH_CHANGE_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+export function storeToken(token) {
+  localStorage.setItem("token", token);
+  notifyAuthChange();
+}
+
 export function removeStoredToken() {
   localStorage.removeItem("token");
+  notifyAuthChange();
 }
 
 function parseJwtPayload(token) {

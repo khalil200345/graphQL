@@ -1,5 +1,7 @@
 import "../styles/ProfilePage.css";
 import { useNavigate } from "react-router-dom";
+import { useApolloClient } from "@apollo/client";
+import { removeStoredToken } from "../auth/token";
 import { useProfileQueries } from "../hooks/useProfileQueries";
 import { RadarSkills, getAuditRatioInfo } from "../utils/functions";
 import Header from "../components/Header";
@@ -11,9 +13,11 @@ import ProjectXPBarChart from "../components/ProjectXPBarChart";
 
 function ProfilePage() {
   const navigate = useNavigate();
+  const client = useApolloClient();
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
+    removeStoredToken();
+    client.clearStore();
     navigate("/", { replace: true });
   };
 

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../styles/LoginPage.css";
+import { storeToken } from "../auth/token";
 
 const MAX_CREDENTIAL_LENGTH = 200;
 
@@ -32,7 +33,7 @@ function LoginPage() {
         throw new Error("Invalid token format received.");
       }
 
-      localStorage.setItem("token", token);
+      storeToken(token);
       navigate("/profile", { replace: true });
     } catch (err) {
       let message = "Something went wrong. Please try again in a moment.";
