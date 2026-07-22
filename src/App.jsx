@@ -3,11 +3,13 @@ import LoginPage from "./pages/LoginPage";
 import ProfilePage from "./pages/ProfilePage";
 import PrivateRoute from "./auth/PrivateRoute";
 import PublicRoute from "./auth/PublicRoute";
+import AuthRouteSync from "./auth/AuthRouteSync";
 import ErrorPage from "./pages/ErrorPage";
 
 function App() {
   return (
     <Router>
+      <AuthRouteSync />
       <Routes>
         <Route
           path="/"
